@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XAUUSD Private Institutional Daily Terminal V6</title>
+  <title>XAUUSD Private Institutional Daily Terminal V7</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,12 +56,12 @@
         </div>
         <div>
           <h1 class="text-sm sm:text-base font-bold text-white tracking-tight flex flex-wrap items-center gap-2">
-            XAUUSD PRIVATE INSTITUTIONAL TERMINAL V6
+            XAUUSD PRIVATE INSTITUTIONAL TERMINAL V7
             <span id="wireHealthBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> INITIALIZING...
             </span>
           </h1>
-          <p id="candleSyncSubtext" class="text-[11px] text-slate-400 font-mono">Anti-Echo Per-Radar Quant Engine • Resilience NLP • Flow Override • Zero-History</p>
+          <p id="candleSyncSubtext" class="text-[11px] text-slate-400 font-mono">4-Stage NLP + Story Clustering • Per-Radar 45/30/25 • Decoupled Tape Guardrail • Zero-History</p>
         </div>
       </div>
 
@@ -98,7 +98,7 @@
     </div>
   </header>
 
-  <!-- Closed-System Status & Live FX Barometer Strip -->
+  <!-- Closed-System Status & Live 70%-Basket FX Barometer Strip -->
   <div class="bg-bbBlack border-b border-bbBorder">
     <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono tabular-nums">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -106,13 +106,14 @@
           🔒 CLOSED SYSTEM • DAY: <span id="activeTradingDateText">--</span>
         </span>
         <div class="flex items-center gap-1.5">
-          <span class="text-sky-400">EUR/USD (Live)</span>
+          <span class="text-sky-400">EUR/USD</span>
           <span id="stripEurPrice" class="text-slate-200">--</span>
           <span id="stripEurChg" class="text-[10px] text-slate-400"></span>
         </div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-purple-300">USD/JPY (ECB Ref)</span>
-          <span id="stripJpyPrice" class="text-slate-200">--</span>
+        <div class="hidden sm:flex items-center gap-1.5">
+          <span class="text-indigo-300">GBP/USD</span>
+          <span id="stripGbpPrice" class="text-slate-200">--</span>
+          <span id="stripGbpChg" class="text-[10px] text-slate-400"></span>
         </div>
         <div class="flex items-center gap-1.5">
           <span class="text-amber-300/90">Live DXY Proxy</span>
@@ -132,7 +133,7 @@
 
   <main class="max-w-7xl w-full mx-auto px-4 py-4 flex-1 space-y-4">
 
-    <!-- Real-Time 4-Asset Cards (XAUUSD, DXY, USDJPY [US10Y Proxy], XAGUSD) -->
+    <!-- Real-Time 4-Asset Cards (All 4 Verified: XAUUSD, DXY, USDJPY [US10Y Proxy], XAGUSD) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="bg-bbPanel border border-amber-500/40 rounded-xl overflow-hidden h-36">
         <div class="tradingview-widget-container" style="height:100%;width:100%">
@@ -207,7 +208,7 @@
       </div>
     </section>
 
-    <!-- DAILY TACTICAL PLAYBOOK BANNER + 1-CLICK LIVE TAPE SYNC -->
+    <!-- DAILY TACTICAL PLAYBOOK BANNER + DECOUPLED LIVE TAPE SYNC -->
     <section id="dailyPlaybookBanner" class="bg-bbPanel border-2 border-amber-500/40 rounded-xl p-4 sm:p-5 shadow-xl transition-all duration-300 space-y-3">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1.5 flex-1">
@@ -223,7 +224,7 @@
             กำลังวิเคราะห์ทิศทางวันนี้: รอข้อมูลเรดาร์...
           </h2>
           <p id="dailyExecutionPlan" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            ระบบกำลังรวบรวมข้อมูลข่าวสดวันนี้และปรับสมดุลรายเรดาร์เพื่อกำหนดหน้าเทรด (BUY / SELL / SIDEWAYS / FLOW OVERRIDE)
+            ระบบกำลังคัดกรองข่าวซ้ำ (Story Clustering) และคำนวณน้ำหนัก 12 เรดาร์เพื่อสรุปหน้าเทรดวันนี้ (BUY / SELL / SIDEWAYS / FLOW OVERRIDE)
           </p>
         </div>
 
@@ -244,11 +245,11 @@
         </div>
       </div>
 
-      <!-- 1-Click Live OANDA Chart Tape Confirmation Bar (Prevents selling into a real-time breakout!) -->
+      <!-- 1-Click Live OANDA Chart Tape Confirmation Bar -->
       <div class="pt-3 border-t border-bbBorder/80 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 text-slate-300">
           <span class="font-mono text-[11px] text-bbGoldLight font-semibold">👁️ ซิงก์หน้ากราฟ OANDA จริง (Tape Guardrail):</span>
-          <span class="text-[11px] text-slate-400 hidden sm:inline">กดตามทิศทางกราฟจริงด้านบนเพื่อให้ AI เช็ก Short Squeeze / Divergence</span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">แยกเช็ก Short Squeeze / Sell the Fact เทียบกับข่าวโดยไม่บิดเบือนคะแนนข่าว</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="tapeBtn_auto" onclick="setLiveTapeBias('auto')" class="tape-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-bbGold text-black">
@@ -267,7 +268,7 @@
       </div>
     </section>
 
-    <!-- Quant Tools Row: 1) Economic Surprise Engine + 2) Institutional Intraday Pivot & Live Position Mapper -->
+    <!-- Quant Tools Row: 1) Economic Surprise Engine + 2) Institutional Intraday Pivot & Mid-Pivot Mapper -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <!-- Left 6 Cols: Live Economic Release & Surprise Engine -->
       <div class="lg:col-span-6 bg-bbPanel border border-amber-500/35 rounded-xl p-4 flex flex-col justify-between">
@@ -310,7 +311,7 @@
         <div id="activeEconReleasesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       </div>
 
-      <!-- Right 6 Cols: Institutional Intraday Pivot & Live Spot Position Mapper -->
+      <!-- Right 6 Cols: Institutional Intraday Pivot & Live Structure Mapper -->
       <div class="lg:col-span-6 bg-bbPanel border border-bbBorder rounded-xl p-4 flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -371,11 +372,11 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <span class="text-[11px] font-mono uppercase tracking-wider text-bbGold">PER-RADAR NORMALIZED 45/30/25 ENGINE</span>
-              <h2 class="text-lg font-bold text-white">สรุปน้ำหนักมหภาค 3 ชั้น (กัน Echo Chamber)</h2>
+              <h2 class="text-lg font-bold text-white">สรุปน้ำหนักข่าวและมหภาค 3 ชั้น</h2>
             </div>
             <div class="flex items-center gap-1.5">
               <span id="velocityBadge" class="text-[10px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-300 border border-bbBorder">
-                แรงส่งวันนี้: --
+                แรงส่งข่าว: --
               </span>
               <span id="confidenceBadge" class="text-[10px] font-mono px-2 py-1 rounded bg-slate-800 text-sky-300 border border-bbBorder">
                 ความเชื่อมั่น: --%
@@ -391,7 +392,7 @@
                 <span id="bullPercentText" class="text-2xl sm:text-3xl font-mono font-bold text-emerald-400 tabular-nums">50%</span>
               </div>
               <div class="text-center px-3 py-1.5 rounded-lg bg-slate-900 border border-bbBorder">
-                <span class="text-[10px] text-slate-400 block">มติจาก 12 เรดาร์วันนี้</span>
+                <span class="text-[10px] text-slate-400 block">มติสุทธิ (ข่าว + FX + Tape)</span>
                 <span id="signalBadge" class="text-xs sm:text-sm font-mono font-bold text-amber-400">WAITING DATA...</span>
               </div>
               <div class="text-right">
@@ -406,12 +407,13 @@
             </div>
           </div>
 
-          <!-- FX Confirmation & Regime Detector -->
+          <!-- Narrative vs Tape & FX Confirmation Box -->
           <div class="mt-2.5 px-3 py-2 rounded-lg bg-slate-900/90 border border-bbBorder text-[11px] font-mono text-slate-300 space-y-1">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="tapeConfirmationTag" class="text-sky-300">📡 FX Macro Vector: กำลังเชื่อมต่อ...</span>
-              <span id="analyzedCountBadge" class="text-[10px] text-slate-400">สแกน 0 ข่าววันนี้</span>
+              <span id="narrativePureTag" class="text-slate-300">📰 คะแนนข่าวล้วน: --</span>
+              <span id="analyzedCountBadge" class="text-[10px] text-slate-400">สแกน 0 ข่าว</span>
             </div>
+            <div id="tapeConfirmationTag" class="text-[10px] text-sky-300">📡 FX Macro Vector: กำลังเชื่อมต่อ...</div>
             <div id="regimeBadge" class="font-bold text-amber-300">รอวิเคราะห์สภาวะตลาด...</div>
           </div>
 
@@ -433,7 +435,7 @@
 
           <!-- Institutional Reasoning Box -->
           <div class="mt-2.5 p-3 rounded-lg bg-bbCard border border-bbBorder text-xs sm:text-sm text-slate-300 leading-relaxed space-y-1.5">
-            <div class="font-semibold text-bbGoldLight">🧠 บทวิเคราะห์เชิงสถาบัน (สมดุลรายเรดาร์ + แยกบริบทสวนข่าว):</div>
+            <div class="font-semibold text-bbGoldLight">🧠 บทวิเคราะห์เชิงสถาบัน (Story Clustering + Resilience NLP):</div>
             <p id="aiReasoningText">กำลังดึงข้อมูลจริงของวันนี้จากเซิร์ฟเวอร์ข่าวและตลาด...</p>
             <p id="radarDriverBreakdown" class="text-xs text-slate-400 pt-1 border-t border-bbBorder/70">กำลังเรียงลำดับปัจจัยขับเคลื่อน...</p>
           </div>
@@ -455,7 +457,7 @@
       <div class="lg:col-span-7 bg-bbPanel border border-bbBorder rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-mono uppercase tracking-wider text-bbGold">12-RADAR NORMALIZED MATRIX (EACH RADAR CAPPED AT ±100)</span>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-bbGold">12-RADAR NORMALIZED MATRIX (ANTI-ECHO + CLUSTERING)</span>
             <h3 class="text-base font-bold text-white">เรดาร์จับสัญญาณทองคำ 12 มิติ (คลิกที่ช่องเพื่อกรองดูข่าวหมวดนั้น)</h3>
           </div>
           <span id="readinessStatusBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-bbBorder">
@@ -627,7 +629,7 @@
     <!-- News Feed Grid -->
     <section id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
       <div class="col-span-full text-center py-12 text-slate-400 text-sm">
-        กำลังเชื่อมต่อ 15 ฟีดข่าวทองคำทั่วโลก (เฉพาะข้อมูลสดวันนี้) และอัตราแลกเปลี่ยนมหภาค...
+        กำลังเชื่อมต่อ 15 ฟีดข่าวทองคำทั่วโลก (เฉพาะข้อมูลสดวันนี้) และอัตราแลกเปลี่ยน 70%-DXY Basket...
       </div>
     </section>
 
@@ -711,9 +713,26 @@
 
     let currentTradingDay = getThaiDateKey();
 
+    function resetUiInputsOnNewDay() {
+      ['econActualInput', 'econForecastInput', 'econPrevInput', 'pivHighInput', 'pivLowInput', 'pivCloseInput', 'pivLiveInput', 'searchInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      latestPivotLevels = null;
+      ['pivR2', 'pivR1', 'pivPP', 'pivS1', 'pivS2', 'pivRangeText'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '--';
+      });
+      const posBadge = document.getElementById('pivPosBadge');
+      if (posBadge) {
+        posBadge.textContent = 'รอตัวเลข';
+        posBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-bbBorder';
+      }
+    }
+
     function enforceDailyReset(forceWipe = false) {
       const today = getThaiDateKey();
-      const storedDay = safeSessionGet('xau_v6_active_day', null);
+      const storedDay = safeSessionGet('xau_v7_active_day', null);
 
       try {
         Object.keys(localStorage).forEach(k => {
@@ -727,7 +746,7 @@
             if (k.startsWith('xau_')) sessionStorage.removeItem(k);
           });
         } catch (e) {}
-        safeSessionSet('xau_v6_active_day', today);
+        safeSessionSet('xau_v7_active_day', today);
         currentTradingDay = today;
 
         allArticles = [];
@@ -736,11 +755,12 @@
         manualEconReleases = [];
         sentimentBuckets = [];
         translationCache = {};
-        fxState = { eur: 0, jpy: 0, eurPct: null, dxyProxyPct: null, macroVector: 0 };
+        fxState = { eur: 0, gbp: 0, eurPct: null, gbpPct: null, dxyProxyPct: null, macroVector: 0 };
         liveTapeBias = 'auto';
         activeRadarFilter = null;
         currentCategory = 'all';
 
+        resetUiInputsOnNewDay();
         const dayEl = document.getElementById('activeTradingDateText');
         if (dayEl) dayEl.textContent = today;
         return true;
@@ -777,7 +797,7 @@
     }
 
     // =========================================================================
-    // 2. TODAY-ONLY GLOBAL MACRO FEEDS (when:1d for fresh daily analysis)
+    // 2. TODAY-ONLY GLOBAL MACRO FEEDS (15 Specialized Sources)
     // =========================================================================
     const RSS_FEEDS = [
       {
@@ -794,7 +814,6 @@
         url: 'https://www.fxstreet.com/rss/news',
         lang: 'en'
       },
-      // TIER 1: Core Macro (when:1d)
       {
         name: 'Bond Yields & Treasuries',
         topic: 'yield',
@@ -823,12 +842,11 @@
         url: 'https://news.google.com/rss/search?q=(%22Core+PCE%22+OR+%22PCE+inflation%22+OR+%22CPI%22+OR+%22GDP%22+OR+%22Nonfarm+Payrolls%22+OR+%22Retail+Sales%22+OR+%22ISM+PMI%22)+when:1d&hl=en-US&gl=US&ceid=US:en',
         lang: 'en'
       },
-      // TIER 2: Flows & Metals
       {
         name: 'Gold Spot, Kitco & Investing',
         topic: 'gold_action',
         isGoogleNews: true,
-        url: 'https://news.google.com/rss/search?q=(%22gold+price%22+OR+%22spot+gold%22+OR+%22XAU%2FUSD%22+OR+%22Kitco%22+OR+site:investing.com+gold)+when:1d&hl=en-US&gl=US&ceid=US:en',
+        url: 'https://news.google.com/rss/search?q=(%22gold+price%22+OR+%22gold+prices%22+OR+%22spot+gold%22+OR+%22XAU%2FUSD%22+OR+%22Kitco%22+OR+site:investing.com+gold)+when:1d&hl=en-US&gl=US&ceid=US:en',
         lang: 'en'
       },
       {
@@ -849,10 +867,9 @@
         name: 'Silver (XAG/USD) & Precious Metals',
         topic: 'silver',
         isGoogleNews: true,
-        url: 'https://news.google.com/rss/search?q=(%22silver+price%22+OR+%22XAG%2FUSD%22+OR+%22spot+silver%22+OR+%22precious+metals%22)+AND+(gold+OR+rises+OR+falls+OR+surges+OR+drops)+when:1d&hl=en-US&gl=US&ceid=US:en',
+        url: 'https://news.google.com/rss/search?q=(%22silver+price%22+OR+%22silver+prices%22+OR+%22XAG%2FUSD%22+OR+%22spot+silver%22+OR+%22precious+metals%22)+AND+(gold+OR+rises+OR+falls+OR+surges+OR+drops)+when:1d&hl=en-US&gl=US&ceid=US:en',
         lang: 'en'
       },
-      // TIER 3: Geopolitics, Politics & Liquidity
       {
         name: 'Geopolitics, War & Middle East',
         topic: 'geopolitics',
@@ -914,7 +931,7 @@
     let latestBullPct = 50;
     let latestBearPct = 50;
     let latestPivotLevels = null;
-    let liveTapeBias = 'auto'; // 'auto' | 'bull' | 'range' | 'bear'
+    let liveTapeBias = 'auto';
     let currentCategory = 'all';
     let activeRadarFilter = null;
     let autoTranslate = true;
@@ -929,17 +946,16 @@
     let lastTriggeredCandleSlot = null;
     let sharedAudioCtx = null;
 
-    let fxState = { eur: 0, jpy: 0, eurPct: null, dxyProxyPct: null, macroVector: 0 };
+    let fxState = { eur: 0, gbp: 0, eurPct: null, gbpPct: null, dxyProxyPct: null, macroVector: 0 };
     let manualEconReleases = [];
     let sentimentBuckets = [];
     let translationCache = {};
 
-    // Run initial daily-reset check & restore today's same-tab session state
     enforceDailyReset(false);
-    manualEconReleases = safeSessionGet('xau_v6_econ', []);
-    sentimentBuckets = safeSessionGet('xau_v6_buckets', []);
-    translationCache = safeSessionGet('xau_v6_tcache', {});
-    const savedSessionKeys = safeSessionGet('xau_v6_known', []);
+    manualEconReleases = safeSessionGet('xau_v7_econ', []);
+    sentimentBuckets = safeSessionGet('xau_v7_buckets', []);
+    translationCache = safeSessionGet('xau_v7_tcache', {});
+    const savedSessionKeys = safeSessionGet('xau_v7_known', []);
     if (Array.isArray(savedSessionKeys) && savedSessionKeys.length > 0) {
       knownArticleKeys = new Set(savedSessionKeys);
       isFirstVisitEver = false;
@@ -953,15 +969,11 @@
         keys.slice(-250).forEach(k => { trimmed[k] = translationCache[k]; });
         translationCache = trimmed;
       }
-      safeSessionSet('xau_v6_tcache', translationCache);
+      safeSessionSet('xau_v7_tcache', translationCache);
     }
 
     function manualDailyReset() {
       enforceDailyReset(true);
-      document.getElementById('econActualInput').value = '';
-      document.getElementById('econForecastInput').value = '';
-      document.getElementById('econPrevInput').value = '';
-      clearPivotInputs();
       setLiveTapeBias('auto');
       updateRadarFilterUI();
       setCategory('all');
@@ -973,7 +985,7 @@
     }
 
     // =========================================================================
-    // 3. LIVE TAPE BIAS CONTROL (USER SYNC WITH REAL-TIME OANDA CHART)
+    // 3. LIVE TAPE BIAS CONTROL (DECOUPLED FROM PURE NARRATIVE VELOCITY)
     // =========================================================================
     function setLiveTapeBias(mode) {
       liveTapeBias = mode;
@@ -1041,7 +1053,7 @@
     }
 
     // =========================================================================
-    // 5. INSTITUTIONAL FLOOR PIVOT & LIVE POSITION MAPPER
+    // 5. INSTITUTIONAL FLOOR PIVOT & OHLC-VALIDATED LIVE POSITION MAPPER
     // =========================================================================
     function calculateIntradayPivots() {
       const h = parseFloat(document.getElementById('pivHighInput').value);
@@ -1050,7 +1062,7 @@
       const live = parseFloat(document.getElementById('pivLiveInput').value);
       const posBadge = document.getElementById('pivPosBadge');
 
-      if (isNaN(h) || isNaN(l) || isNaN(c) || h < l) {
+      if (isNaN(h) || isNaN(l) || isNaN(c)) {
         latestPivotLevels = null;
         ['pivR2', 'pivR1', 'pivPP', 'pivS1', 'pivS2', 'pivRangeText'].forEach(id => {
           const el = document.getElementById(id);
@@ -1064,6 +1076,16 @@
         return;
       }
 
+      // Strict OHLC Validation (High >= Close >= Low)
+      if (h < l || c > h || c < l) {
+        latestPivotLevels = null;
+        if (posBadge) {
+          posBadge.textContent = '⚠️ เช็ก OHLC (High ≥ Close ≥ Low)';
+          posBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        }
+        return;
+      }
+
       const pp = (h + l + c) / 3;
       const r1 = 2 * pp - l;
       const s1 = 2 * pp - h;
@@ -1071,7 +1093,7 @@
       const s2 = pp - (h - l);
       const range = h - l;
 
-      let liveStructure = null; // 'bull' | 'bear' | 'range'
+      let liveStructure = null;
       if (!isNaN(live) && live > 100) {
         if (live >= r1) {
           liveStructure = 'bull';
@@ -1245,7 +1267,7 @@
         timeStr: nowThai
       });
 
-      safeSessionSet('xau_v6_econ', manualEconReleases);
+      safeSessionSet('xau_v7_econ', manualEconReleases);
       document.getElementById('econActualInput').value = '';
       document.getElementById('econForecastInput').value = '';
       document.getElementById('econPrevInput').value = '';
@@ -1259,53 +1281,67 @@
 
     function removeEconRelease(id) {
       manualEconReleases = manualEconReleases.filter(e => e.id !== id);
-      safeSessionSet('xau_v6_econ', manualEconReleases);
+      safeSessionSet('xau_v7_econ', manualEconReleases);
       renderEconReleases();
       updateSignalDashboard();
     }
 
     function clearManualEconEvents() {
       manualEconReleases = [];
-      safeSessionSet('xau_v6_econ', manualEconReleases);
+      safeSessionSet('xau_v7_econ', manualEconReleases);
       renderEconReleases();
       updateSignalDashboard();
     }
 
     // =========================================================================
-    // 7. INSTITUTIONAL 3-STAGE NLP (STAGE 0 RESILIENCE + STAGE A NEGATION + STAGE B)
+    // 7. 4-STAGE INSTITUTIONAL NLP ENGINE (MULTI-WORD SUBJECTS + SPECULATIVE DAMPENER + CLUSTERING)
     // =========================================================================
     const IRRELEVANT_NOISE = /indian rupee|indonesian rupiah|philippine peso|turkish lira|brazilian real|mexican peso|naira|\brand\b|aud\/usd|nzd\/usd|usd\/cad|usd\/chf|bitcoin mining|dogecoin|shiba inu|football|cricket|celebrity|enforcement action|cease and desist|prohibition order|bank holding company/i;
     const FOMC_MEMBERS_2026_REGEX = /\b(kevin warsh|warsh|jerome powell|powell|john williams|williams|christopher waller|waller|michelle bowman|bowman|michael barr|barr|lisa cook|cook|philip jefferson|jefferson|beth hammack|hammack|neel kashkari|kashkari|lorie logan|logan|anna paulson|paulson|mary daly|daly|austan goolsbee|goolsbee|thomas barkin|barkin)\b/i;
 
-    // STAGE 0: Context & Resilience Pre-Parser (Fixes the #1 V5 bug: "Gold surges DESPITE hawkish Fed"!)
+    const STOP_WORDS = new Set(['the','and','for','with','from','that','this','are','was','were','has','have','had','will','would','could','should','into','over','after','amid','says','said','more','than','their','about','what','when','where','which','while','near','high','lows','highs','today','news','market','markets','report','reports','update','latest','price','prices']);
+
+    function extractContentTokens(str) {
+      return new Set(
+        str.toLowerCase()
+          .replace(/[^a-z0-9ก-๙\s]/g, ' ')
+          .split(/\s+/)
+          .filter(w => w.length >= 3 && !STOP_WORDS.has(w))
+      );
+    }
+
+    function jaccardSimilarity(setA, setB) {
+      if (setA.size < 3 || setB.size < 3) return 0;
+      let inter = 0;
+      setA.forEach(t => { if (setB.has(t)) inter++; });
+      const union = setA.size + setB.size - inter;
+      return union > 0 ? inter / union : 0;
+    }
+
+    // STAGE 0: Multi-Word Subject Resilience & Context Clauses (Matches "Gold prices surge despite...", "Gold futures rebound after...")
     const CONTEXT_CLAUSE_RULES = [
-      // Gold rallying DESPITE / DEFIES / SHRUGS OFF bearish macro -> Pure Bullish Strength; strip trailing bearish clause!
       {
-        regex: /\b(gold|bullion|xau\/usd|xauusd)\s+(rises?|surges?|climbs?|rallies?|rebounds?|gains?|jumps?|soars?|holds?\s+firm|advances?|powers?\s+higher|extends?\s+gains?|bounces?)\b[^.;]*\b(despite|defies?|defying|shrugs?\s+off|ignores?|ignoring|in\s+spite\s+of|even\s+as)\b[^.;]*/g,
-        tier: 2, radar: 'gold_action', score: 3.4,
+        regex: /\b(?:spot\s+)?(?:gold|bullion|xau\/usd|xauusd)(?:\s+(?:price|prices|futures?))?\s+(?:rises?|surges?|climbs?|rallies?|rebounds?|gains?|jumps?|soars?|holds?\s+firm|advances?|powers?\s+higher|extends?\s+gains?|bounces?)\b[^.;]*\b(?:despite|defies?|defying|shrugs?\s+off|ignores?|ignoring|in\s+spite\s+of|even\s+as)\b[^.;]*/g,
+        tier: 2, radar: 'gold_action', score: 3.5,
         reason: '[T2] ทองแข็งแกร่งพุ่งสวนข่าวลบ (Resilience Rally)'
       },
-      // Gold falling DESPITE bullish catalyst -> Pure Bearish Weakness; strip trailing bullish clause!
       {
-        regex: /\b(gold|bullion|xau\/usd|xauusd)\s+(falls?|drops?|slips?|slides?|retreats?|plunges?|tumbles?|weakens?|sinks?)\b[^.;]*\b(despite|ignores?|ignoring|shrugs?\s+off|in\s+spite\s+of|even\s+as)\b[^.;]*/g,
-        tier: 2, radar: 'gold_action', score: -3.4,
+        regex: /\b(?:spot\s+)?(?:gold|bullion|xau\/usd|xauusd)(?:\s+(?:price|prices|futures?))?\s+(?:falls?|drops?|slips?|slides?|retreats?|plunges?|tumbles?|weakens?|sinks?)\b[^.;]*\b(?:despite|ignores?|ignoring|shrugs?\s+off|in\s+spite\s+of|even\s+as)\b[^.;]*/g,
+        tier: 2, radar: 'gold_action', score: -3.5,
         reason: '[T2] ทองอ่อนแอร่วงสวนข่าวหนุน (Bearish Weakness)'
       },
-      // Gold rebounding FROM / AFTER a past sell-off or "worst week" -> Strip past drop words!
       {
-        regex: /\b(gold|bullion|xau\/usd|xauusd)\s+(rebounds?|recovers?|bounces?|rallies?|rises?|climbs?|snaps?\s+losing)\s+(from|after|off)\s+[^.,;]{1,65}/g,
-        tier: 2, radar: 'gold_action', score: 2.7,
+        regex: /\b(?:spot\s+)?(?:gold|bullion|xau\/usd|xauusd)(?:\s+(?:price|prices|futures?))?\s+(?:rebounds?|recovers?|bounces?|rallies?|rises?|climbs?|snaps?\s+losing)\s+(?:from|after|off)\s+[^.,;]{1,65}/g,
+        tier: 2, radar: 'gold_action', score: 2.8,
         reason: '[T2] ราคาทองรีบาวด์ฟื้นตัวหลังปรับฐาน'
       },
-      // Gold retreating FROM / AFTER a record high or surge -> Strip past rally words!
       {
-        regex: /\b(gold|bullion|xau\/usd|xauusd)\s+(falls?|drops?|retreats?|pulls?\s+back|slips?|eases?|cools?)\s+(from|after|off)\s+[^.,;]{1,65}/g,
+        regex: /\b(?:spot\s+)?(?:gold|bullion|xau\/usd|xauusd)(?:\s+(?:price|prices|futures?))?\s+(?:falls?|drops?|retreats?|pulls?\s+back|slips?|eases?|cools?)\s+(?:from|after|off)\s+[^.,;]{1,65}/g,
         tier: 2, radar: 'gold_action', score: -2.6,
         reason: '[T2] ราคาทองย่อพักตัวหลังทำจุดสูง'
       },
-      // Gold rising ON inflation hedge / debt / tariff fears -> Bullish inflation hedge, NOT bearish econ!
       {
-        regex: /\b(gold|bullion|xau\/usd|xauusd)\s+(rises?|surges?|rallies?|climbs?|gains?|jumps?)\s+(on|as|amid)\s+[^.,;]{0,40}\b(inflation|cpi|pce|debt|deficit|tariff)\b[^.,;]*/g,
+        regex: /\b(?:spot\s+)?(?:gold|bullion|xau\/usd|xauusd)(?:\s+(?:price|prices|futures?))?\s+(?:rises?|surges?|rallies?|climbs?|gains?|jumps?)\s+(?:on|as|amid)\s+[^.,;]{0,45}\b(?:inflation|cpi|pce|debt|deficit|tariff)\b[^.,;]*/g,
         tier: 2, radar: 'gold_action', score: 2.8,
         reason: '[T2] แรงซื้อทองคำป้องกันความเสี่ยงเงินเฟ้อ/หนี้'
       }
@@ -1316,125 +1352,123 @@
       { regex: /\b(rate cut|cut rates?|easing)\s+(hopes?|bets?|odds?|expectations?)\s+(fade|dim|cool|drop|fall|recede|shrink|ease|plunge)\b/g, tier: 1, radar: 'fed', score: -3.2, reason: '[T1] ตลาดลดคาดการณ์การลดดอกเบี้ย Fed' },
       { regex: /\b(unlikely to|fewer|delay|delayed|delays|push back|pushed back|no|rule out|rules out|pause|pauses|skip|skips|not ready to)\s+(fed\s+)?(cut|cuts?|rate\s+cuts?)\b/g, tier: 1, radar: 'fed', score: -3.2, reason: '[T1] Fed ชะลอ/ยังไม่พร้อมลดดอกเบี้ย' },
       { regex: /\b(avoids?|avoiding|no|rules? out|fears? ease of)\s+recession\b/g, tier: 1, radar: 'econ', score: -2.2, reason: '[T1] ลดความกังวลภาวะเศรษฐกิจถดถอย' },
-      { regex: /\b(gold|bullion|xau\/usd)\s+(pares?|trims?|erases?|gives? up)\s+gains?\b/g, tier: 2, radar: 'gold_action', score: -2.4, reason: '[T2] ราคาทองลดช่วงบวก/ถูกขายทำกำไร' },
+      { regex: /\b(?:gold|bullion|xau\/usd)(?:\s+(?:price|prices|futures?))?\s+(pares?|trims?|erases?|gives? up)\s+gains?\b/g, tier: 2, radar: 'gold_action', score: -2.4, reason: '[T2] ราคาทองลดช่วงบวก/ถูกขายทำกำไร' },
       { regex: /\b(war|conflict|geopolitical|middle east)\s+(fears?|risks?|tensions?)\s+(ease|eases|fade|fades|cool|cools|subside|recede)\b/g, tier: 3, radar: 'geopolitics', score: -2.2, reason: '[T3] คลายความกังวลสงคราม/ภูมิรัฐศาสตร์' },
       { regex: /\b(tariffs?)\s+(paused?|suspended?|lifted|dropped|eased|delayed|exemptions?)\b/g, tier: 3, radar: 'trump', score: -2.0, reason: '[T3] ผ่อนคลาย/เลื่อนมาตรการกำแพงภาษี' },
       { regex: /\b(safe[- ]haven)\s+(demand|buying|flows?|appeal)\s+(fades?|eases?|wanes?|cools?|drops?)\b/g, tier: 3, radar: 'geopolitics', score: -2.1, reason: '[T3] แรงซื้อสินทรัพย์ปลอดภัยชะลอลง' },
       { regex: /\b(rate hike|hike rates?|tightening)\s+(hopes?|bets?|odds?|fears?)\s+(fade|ease|cool|drop|fall|recede|subside)\b/g, tier: 1, radar: 'fed', score: 3.2, reason: '[T1] คลายกังวลโอกาส Fed ขึ้นดอกเบี้ย' },
       { regex: /\b(unlikely to|rules? out|scale back|scales back|reduces?|drops?|end of|ends?)\s+(fed\s+)?(rate hikes?|hike rates?|tightening)\b/g, tier: 1, radar: 'fed', score: 3.0, reason: '[T1] ลดน้ำหนักการคุมเข้มดอกเบี้ย' },
       { regex: /\b(inflation)\s+(fears?|worries?|concerns?)\s+(ease|fade|cool|subside)\b/g, tier: 1, radar: 'econ', score: 2.4, reason: '[T1] คลายความกังวลเงินเฟ้อ' },
-      { regex: /\b(gold|bullion|xau\/usd)\s+(pares?|trims?|erases?|recovers? from)\s+(losses?|decline|drop|slump)\b/g, tier: 2, radar: 'gold_action', score: 2.3, reason: '[T2] ราคาทองฟื้นตัวลดช่วงลบ' },
+      { regex: /\b(?:gold|bullion|xau\/usd)(?:\s+(?:price|prices|futures?))?\s+(pares?|trims?|erases?|recovers? from)\s+(losses?|decline|drop|slump)\b/g, tier: 2, radar: 'gold_action', score: 2.3, reason: '[T2] ราคาทองฟื้นตัวลดช่วงลบ' },
       { regex: /\b(ceasefire|truce|peace)\s+(talks?|deal)?\s*(collapses?|fails?|breaks? down|stalls?|rejected)\b/g, tier: 3, radar: 'geopolitics', score: 2.5, reason: '[T3] การเจรจาหยุดยิง/สันติภาพล้มเหลว' },
-      { regex: /\b(yields?|treasury yields?)\s+(pull back|cool off|come off highs|retreat from)\b/g, tier: 1, radar: 'yield', score: 2.8, reason: '[T1] Bond Yield ย่อตัวจากจุดสูงสุด' }
+      { regex: /\b(?:treasury\s+)?yields?\s+(pull back|cool off|come off highs|retreat from)\b/g, tier: 1, radar: 'yield', score: 2.8, reason: '[T1] Bond Yield ย่อตัวจากจุดสูงสุด' }
     ];
 
-    // STAGE B: Directional Rules (Expanded Bullish & Bearish Gold Action Vocabulary)
+    // STAGE B: Multi-Word Subject Directional Rules (EN + Expanded TH)
     const RULES = {
       yieldBull: [
-        /\byields?\s+(fall|falls|drop|drops|slide|slides|slip|slips|ease|eases|retreat|retreats|tumble|tumbles|plunge|plunges|dip|dips)\b/,
-        /\btreasury yields?\s+(fall|drop|ease|slide|dip|lower)\b/, /\b(10-year|2-year)\s+yield\s+(falls|drops|eases|slips|slides)\b/,
-        /\breal yields?\s+(fall|drop|ease|decline)\b/, /บอนด์ยีลด์ร่วง/, /บอนด์ยีลด์ลด/, /ยีลด์ร่วง/, /ยีลด์ลด/
+        /\b(?:us\s+)?(?:10-year|2-year|30-year|treasury|bond|real)?\s*(?:treasury\s+)?yields?\s+(?:fall|falls|drop|drops|slide|slides|slip|slips|ease|eases|retreat|retreats|tumble|tumbles|plunge|plunges|dip|dips|lower)\b/,
+        /บอนด์ยีลด์(?:ร่วง|ลด|ปรับลง|อ่อนตัว)/, /ยีลด์(?:ร่วง|ลด|ปรับลง)/
       ],
       yieldBear: [
-        /\byields?\s+(surge|surges|rise|rises|climb|climbs|jump|jumps|rebound|rebounds|spike|spikes|soar|soars|hit.*high)\b/,
-        /\btreasury yields?\s+(rise|surge|jump|climb|higher)\b/, /\b(10-year|2-year)\s+yield\s+(rises|surges|climbs|jumps|tops)\b/,
-        /\breal yields?\s+(rise|surge|climb|higher)\b/, /บอนด์ยีลด์พุ่ง/, /บอนด์ยีลด์ขึ้น/, /ยีลด์พุ่ง/, /ยีลด์ขึ้น/
+        /\b(?:us\s+)?(?:10-year|2-year|30-year|treasury|bond|real)?\s*(?:treasury\s+)?yields?\s+(?:surge|surges|rise|rises|climb|climbs|jump|jumps|rebound|rebounds|spike|spikes|soar|soars|tops?|hit.*high|higher)\b/,
+        /บอนด์ยีลด์(?:พุ่ง|ขึ้น|ดีดตัว|ปรับขึ้น)/, /ยีลด์(?:พุ่ง|ขึ้น|ดีดตัว)/
       ],
       fedBull: [
         /\brate cut\b/, /\bcut rates?\b/, /\bdovish\b/, /\bfed pivots?\b/, /\beasing cycle\b/, /\blower dot plot\b/, /\bmore rate cuts?\b/,
-        /ลดดอกเบี้ย/, /เฟดผ่อนคลาย/, /ชะลอขึ้นดอกเบี้ย/
+        /เฟดลดดอกเบี้ย/, /ลดดอกเบี้ย/, /เฟดผ่อนคลาย/, /ชะลอขึ้นดอกเบี้ย/
       ],
       fedBear: [
         /\brate hike\b/, /\bhike rates?\b/, /\brate hike bets?\b/, /\bhawkish\b/, /\bhigher for longer\b/,
         /\bmonetary tightening\b/, /\bfurther tightening\b/, /\bhigher dot plot\b/, /\bholds? rates? steady\b/,
-        /ขึ้นดอกเบี้ย/, /คงดอกเบี้ย/, /เฟดคุมเข้ม/
+        /เฟดขึ้นดอกเบี้ย/, /ขึ้นดอกเบี้ย/, /เฟดคงดอกเบี้ย/, /คงดอกเบี้ย/, /เฟดคุมเข้ม/
       ],
       dxyBull: [
-        /\b(dollar|dxy|greenback)\s+(falls|drops|slips|weakens|slides|retreats|sinks|tumbles|eases)\b/,
-        /\bweaker\s+(us\s+)?dollar\b/, /\bdollar\s+weakness\b/,
-        /ดอลลาร์อ่อน/, /ดอลลาร์ร่วง/, /ดอลลาร์ลง/, /dxy\s*(ร่วง|อ่อน)/
+        /\b(?:us\s+)?(?:dollar|dxy|greenback)(?:\s+index)?\s+(?:falls|drops|slips|weakens|slides|retreats|sinks|tumbles|eases|dips|edges\s+down)\b/,
+        /\bweaker\s+(?:us\s+)?dollar\b/, /\bdollar\s+weakness\b/,
+        /ดอลลาร์(?:อ่อน|ร่วง|ลง|อ่อนค่า)/, /dxy\s*(?:ร่วง|อ่อน)/
       ],
       dxyBear: [
-        /\b(dollar|dxy|greenback)\s+(surges|rises|climbs|strengthens|rebounds|jumps|rallies|advances|gains)\b/,
-        /\b(stronger|firm|firmer)\s+(us\s+)?dollar\b/, /\bdollar\s+strength\b/,
-        /ดอลลาร์แข็ง/, /ดอลลาร์พุ่ง/, /ดอลลาร์ขึ้น/, /dxy\s*(พุ่ง|แข็ง)/
+        /\b(?:us\s+)?(?:dollar|dxy|greenback)(?:\s+index)?\s+(?:surges|rises|climbs|strengthens|rebounds|jumps|rallies|advances|gains|firms|edges\s+up)\b/,
+        /\b(?:stronger|firm|firmer)\s+(?:us\s+)?dollar\b/, /\bdollar\s+strength\b/,
+        /ดอลลาร์(?:แข็ง|พุ่ง|ขึ้น|แข็งค่า)/, /dxy\s*(?:พุ่ง|แข็ง)/
       ],
       econBull: [
-        /\b(pce|cpi|ppi|inflation)\s+(cools|falls|eases|misses|slows|moderates|drops|softer)\b/,
-        /\b(nfp|payrolls?|jobs?)\s+(miss|misses|disappoint|slow|weaker|cool)\b/, /\bunemployment\s+(rises|jumps|ticks up|climbs)\b/,
-        /\b(gdp|pmi|retail sales)\s+(slows|misses|contracts|falls|drops|weakens)\b/, /\brecession\b/, /\beconomic slowdown\b/,
-        /เงินเฟ้อชะลอ/, /เงินเฟ้อลด/, /จ้างงานต่ำกว่าคาด/, /gdp\s*ต่ำกว่าคาด/, /pmi\s*ต่ำกว่าคาด/
+        /\b(?:core\s+)?(?:pce|cpi|ppi|inflation)\s+(?:cools|falls|eases|misses|slows|moderates|drops|softer|below\s+forecast)\b/,
+        /\b(?:nfp|payrolls?|jobs?)\s+(?:miss|misses|disappoint|slow|weaker|cool|below\s+forecast)\b/, /\bunemployment\s+(?:rises|jumps|ticks up|climbs)\b/,
+        /\b(?:gdp|pmi|retail sales)\s+(?:slows|misses|contracts|falls|drops|weakens)\b/, /\brecession\b/, /\beconomic slowdown\b/,
+        /เงินเฟ้อ(?:ชะลอ|ลด|ต่ำกว่าคาด)/, /จ้างงานต่ำกว่าคาด/, /gdp\s*ต่ำกว่าคาด/, /pmi\s*ต่ำกว่าคาด/
       ],
       econBear: [
-        /\b(pce|cpi|ppi|inflation)\s+(accelerates|rises|beats|jumps|surges|hotter|reheats)\b/, /\b(hot|sticky|stubborn|elevated)\s+(inflation|pce|cpi)\b/,
-        /\b(nfp|payrolls?|jobs?)\s+(beat|beats|surge|jump|strong|hot|robust)\b/, /\bunemployment\s+(falls|drops|declines)\b/,
-        /\b(gdp|pmi|retail sales)\s+(beats|rises|grows|expands|surges|stronger)\b/, /\beconomy\s+(grew|expanded|resilient|booming)\b/,
-        /เงินเฟ้อพุ่ง/, /เงินเฟ้อเร่งตัว/, /จ้างงานสูงกว่าคาด/, /gdp\s*(สูงกว่าคาด|พุ่ง)/, /pmi\s*สูงกว่าคาด/
+        /\b(?:core\s+)?(?:pce|cpi|ppi|inflation)\s+(?:accelerates|rises|beats|jumps|surges|hotter|reheats|above\s+forecast)\b/, /\b(?:hot|sticky|stubborn|elevated)\s+(?:inflation|pce|cpi)\b/,
+        /\b(?:nfp|payrolls?|jobs?)\s+(?:beat|beats|surge|jump|strong|hot|robust|above\s+forecast)\b/, /\bunemployment\s+(?:falls|drops|declines)\b/,
+        /\b(?:gdp|pmi|retail sales)\s+(?:beats|rises|grows|expands|surges|stronger)\b/, /\beconomy\s+(?:grew|expanded|resilient|booming)\b/,
+        /เงินเฟ้อ(?:พุ่ง|เร่งตัว|สูงกว่าคาด)/, /จ้างงานสูงกว่าคาด/, /gdp\s*(?:สูงกว่าคาด|พุ่ง)/, /pmi\s*สูงกว่าคาด/
       ],
       goldActionBull: [
-        /\b(gold|bullion|xau\/usd|xauusd)\s+(rises|surges|climbs|gains|rebounds|recovers|jumps|rallies|soars|advances|bounces|tops|clears|breaks\s+above|extends\s+gains|powers\s+higher|pushes\s+higher|eyes\s+\$)/,
-        /\b(bargain hunting|dip[- ]buying|safe[- ]haven demand|record high|all[- ]time high|short[- ]covering|short squeeze|bullish breakout)\b/,
-        /ราคาทองพุ่ง/, /ราคาทองขึ้น/, /ทองคำรีบาวด์/, /ทองดีด/, /ทองบวก/, /ทำจุดสูงสุด/, /นิวไฮ/, /ยืนเหนือ/
+        /\b(?:spot\s+)?(?:gold|bullion|xau\/usd|xauusd)(?:\s+(?:price|prices|futures?))?\s+(?:rises?|surges?|climbs?|gains?|rebounds?|recovers?|jumps?|rallies?|soars?|advances?|bounces?|tops?|clears?|breaks\s+above|extends\s+gains?|powers\s+higher|pushes\s+higher|heads\s+higher|set\s+for.*gain|eyes\s+\$)/,
+        /\b(?:bargain hunting|dip[- ]buying|safe[- ]haven demand|record high|all[- ]time high|short[- ]covering|short squeeze|bullish breakout)\b/,
+        /(?:ราคา)?ทอง(?:คำ)?(?:พุ่ง|ขึ้น|รีบาวด์|ดีด|บวก|ปรับขึ้น|ทำนิวไฮ|นิวไฮ|ทำจุดสูงสุด|ยืนเหนือ)/
       ],
       goldActionBear: [
-        /\b(gold|bullion|xau\/usd|xauusd)\s+(falls|drops|plunges|slides|retreats|tumbles|slips|sinks|weakens|extends losses|breaks\s+below)\b/,
-        /\b(profit[- ]taking|gold sell[- ]off|sells off|worst week|breaks.*uptrend|cash machine|margin calls?)\b/,
-        /ราคาทองร่วง/, /ราคาทองลง/, /ทองคำปรับลง/, /เทขายทองคำ/, /แรงขายทำกำไร/
+        /\b(?:spot\s+)?(?:gold|bullion|xau\/usd|xauusd)(?:\s+(?:price|prices|futures?))?\s+(?:falls?|drops?|plunges?|slides?|retreats?|tumbles?|slips?|sinks?|weakens?|extends\s+losses?|breaks\s+below|heads\s+lower|set\s+for.*loss)\b/,
+        /\b(?:profit[- ]taking|gold sell[- ]off|sells off|worst week|breaks.*uptrend|cash machine|margin calls?)\b/,
+        /(?:ราคา)?ทอง(?:คำ)?(?:ร่วง|ลง|ปรับลง|อ่อนตัว|ย่อแรง|ดิ่ง)/, /เทขายทองคำ/, /แรงขายทำกำไร/
       ],
       flowsBull: [
-        /\b(spdr|etfs?)\s+(inflows?|adds?|buys?|holdings? rise)\b/, /\bcentral banks?\s+(buy|buys|bought|purchased|add|adds|accumulate)\b/,
-        /\b(goldman|jpmorgan|ubs|bofa|citi|blackrock)\s+(bullish|raises?.*gold|lifts?.*gold|sees? gold higher)\b/,
+        /\b(?:spdr|gold\s+etfs?|etfs?)\s+(?:inflows?|adds?|buys?|holdings? rise)\b/, /\bcentral banks?\s+(?:buy|buys|bought|purchased|add|adds|accumulate)\b/,
+        /\b(?:goldman|jpmorgan|ubs|bofa|citi|blackrock)\s+(?:bullish|raises?.*gold|lifts?.*gold|sees? gold higher|upgrades? gold)\b/,
         /กองทุนทองซื้อ/, /ธนาคารกลางซื้อทอง/, /ปรับเพิ่มเป้าทอง/
       ],
       flowsBear: [
-        /\b(spdr|etfs?)\s+(outflows?|sells?|sheds?|holdings? fall)\b/,
-        /\b(goldman|jpmorgan|ubs|bofa|citi|blackrock)\s+(bearish|cuts?.*gold|lowers?.*gold|trims?.*gold)\b/,
-        /\bphysical.*demand\s+(weakens?|falls?|drops?)\b/,
+        /\b(?:spdr|gold\s+etfs?|etfs?)\s+(?:outflows?|sells?|sheds?|holdings? fall)\b/,
+        /\b(?:goldman|jpmorgan|ubs|bofa|citi|blackrock)\s+(?:bearish|cuts?.*gold|lowers?.*gold|trims?.*gold|downgrades? gold)\b/,
+        /\bphysical.*demand\s+(?:weakens?|falls?|drops?)\b/,
         /กองทุนทองขาย/, /หั่นเป้าหมายราคาทอง/, /spdr\s*ขาย/
       ],
       cbanksBull: [
-        /\bpboc\s+(buys?|adds?|resumes?)\b/, /\bboj\s+(intervenes?|intervention|hikes?)\b/, /\byen\s+(surges?|rallies?|strengthens?)\b/,
+        /\bpboc\s+(?:buys?|adds?|resumes?)\b/, /\bboj\s+(?:intervenes?|intervention|hikes?)\b/, /\byen\s+(?:surges?|rallies?|strengthens?)\b/,
         /\bde-dollarization\b/, /ธนาคารกลางจีนซื้อ/, /แทรกแซงค่าเงินเยน/
       ],
       cbanksBear: [
-        /\bpboc\s+(pauses?|halts?|stops?)\b/, /\byen\s+(weakens?|falls?|slumps?)\b/, /\b(rba|ecb)\s+(hikes?|hawkish)\b/,
+        /\bpboc\s+(?:pauses?|halts?|stops?)\b/, /\byen\s+(?:weakens?|falls?|slumps?)\b/, /\b(?:rba|ecb)\s+(?:hikes?|hawkish)\b/,
         /จีนชะลอซื้อทอง/, /เงินเยนอ่อน/
       ],
       silverBull: [
-        /\b(silver|xag\/usd)\s+(rises|surges|climbs|rebounds|jumps|rallies|soars)\b/, /โลหะเงินพุ่ง/, /ราคาเงินขึ้น/
+        /\b(?:spot\s+)?(?:silver|xag\/usd)(?:\s+(?:price|prices|futures?))?\s+(?:rises?|surges?|climbs?|rebounds?|jumps?|rallies?|soars?)\b/, /โลหะเงินพุ่ง/, /ราคาเงินขึ้น/
       ],
       silverBear: [
-        /\b(silver|xag\/usd)\s+(falls|drops|plunges|slides|tumbles|slips)\b/, /โลหะเงินร่วง/, /ราคาเงินลง/
+        /\b(?:spot\s+)?(?:silver|xag\/usd)(?:\s+(?:price|prices|futures?))?\s+(?:falls?|drops?|plunges?|slides?|tumbles?|slips?)\b/, /โลหะเงินร่วง/, /ราคาเงินลง/
       ],
       geoBull: [
-        /\b(war|missile|airstrike|invasion|escalation|military strike|retaliation|conflict|sanctions?)\b/,
-        /\bmiddle east\s+(tensions?|crisis|conflict|escalation)\b/, /\biran\s+(strike|attack|threat|sanctions?|tensions?)\b/,
-        /สงคราม/, /โจมตี/, /ขีปนาวุธ/, /คว่ำบาตร/
+        /\b(?:war|missile|airstrike|invasion|escalation|military strike|retaliation|conflict|sanctions?)\b/,
+        /\bmiddle east\s+(?:tensions?|crisis|conflict|escalation)\b/, /\biran\s+(?:strike|attack|threat|sanctions?|tensions?)\b/,
+        /สงคราม(?:ตึงเครียด|ปะทุ|ขยายวง)?/, /โจมตี/, /ขีปนาวุธ/, /คว่ำบาตร/
       ],
       geoBear: [
-        /\b(ceasefire|peace deal|truce|de-escalation|diplomatic breakthrough)\b/, /หยุดยิง/, /เจรจาสันติภาพ/, /คลี่คลาย/
+        /\b(?:ceasefire|peace deal|truce|de-escalation|diplomatic breakthrough)\b/, /หยุดยิง/, /เจรจาสันติภาพ/, /คลี่คลาย/
       ],
       trumpBull: [
-        /\btrump\b.*\b(tariffs?|trade_conflict|strike|iran|sanctions?|threatens?|deficit|debt|clash|fed independence)\b/,
-        /\b(tariffs?|trade_conflict|us debt|fiscal deficit)\b.*\b(rises|surges|fears|trump|escalates?)\b/,
-        /ทรัมป์.*(ภาษี|อิหร่าน|สงคราม|คว่ำบาตร|ขู่|หนี้)/
+        /\btrump\b.*\b(?:tariffs?|trade_conflict|strike|iran|sanctions?|threatens?|deficit|debt|clash|fed independence)\b/,
+        /\b(?:tariffs?|trade_conflict|us debt|fiscal deficit)\b.*\b(?:rises|surges|fears|trump|escalates?)\b/,
+        /ทรัมป์.*(?:ภาษี|อิหร่าน|สงคราม|คว่ำบาตร|ขู่|หนี้)/
       ],
       trumpBear: [
-        /\btrump\b.*\b(trade deal|peace|tariff delay|delays? tariffs?|deregulation|pro-business|boosts? stocks?)\b/,
-        /ทรัมป์.*(ข้อตกลง|สันติภาพ|เลื่อนภาษี|หนุนหุ้น)/
+        /\btrump\b.*\b(?:trade deal|peace|tariff delay|delays? tariffs?|deregulation|pro-business|boosts? stocks?)\b/,
+        /ทรัมป์.*(?:ข้อตกลง|สันติภาพ|เลื่อนภาษี|หนุนหุ้น)/
       ],
       aiBull: [
-        /\b(nvidia|jensen huang|ai)\b.*\b(bubble fears?|crash|roils? markets?|triggers? safe[- ]haven)\b/
+        /\b(?:nvidia|jensen huang|ai)\b.*\b(?:bubble fears?|crash|roils? markets?|triggers? safe[- ]haven)\b/
       ],
       aiBear: [
-        /\b(nvidia|jensen huang|ai)\b.*\b(rally|surges?|soars?|boosts? risk appetite|risk[- ]on|tech sell[- ]off.*raise cash)\b/
+        /\b(?:nvidia|jensen huang|ai)\b.*\b(?:rally|surges?|soars?|boosts? risk appetite|risk[- ]on|tech sell[- ]off.*raise cash)\b/
       ],
       oilBull: [
-        /\b(oil|crude|wti|brent)\s+(surges?|rises?|climbs?|jumps?)\b/, /\b(supply disruption|opec\+? cuts?)\b/, /น้ำมันพุ่ง/, /น้ำมันขึ้น/
+        /\b(?:crude\s+)?(?:oil|wti|brent)(?:\s+prices?)?\s+(?:surges?|rises?|climbs?|jumps?)\b/, /\b(?:supply disruption|opec\+? cuts?)\b/, /น้ำมันพุ่ง/, /น้ำมันขึ้น/
       ],
       oilBear: [
-        /\b(oil|crude|wti|brent)\s+(plunges?|falls?|drops?|slides?|tumbles?)\b/,
-        /\boil\b.*\b(fuels?|stokes?|drives?)\s+inflation\b/, /น้ำมันร่วง/, /น้ำมันลง/, /น้ำมันดันเงินเฟ้อ/
+        /\b(?:crude\s+)?(?:oil|wti|brent)(?:\s+prices?)?\s+(?:plunges?|falls?|drops?|slides?|tumbles?)\b/,
+        /\boil\b.*\b(?:fuels?|stokes?|drives?)\s+inflation\b/, /น้ำมันร่วง/, /น้ำมันลง/, /น้ำมันดันเงินเฟ้อ/
       ]
     };
 
@@ -1447,9 +1481,13 @@
       return 0.8;
     }
 
-    function getConvictionMultiplier(lowerText) {
-      if (/\b(plunges|surges|soars|crashes|emergency|record high|all-time high|50 bps|half-point|worst week|shock|short squeeze)\b/.test(lowerText)) return 1.35;
-      if (/\b(edges|steadies|eyes|awaits|little changed|flat|muted)\b/.test(lowerText)) return 0.75;
+    // Conviction Multiplier + Speculative / Question Headline Dampener (0.40x for clickbait/previews)
+    function getConvictionMultiplier(rawTitleLower) {
+      if (/\?\s*$/.test(rawTitleLower) || /^(will|could|might|should|can|why|what to expect|preview:|gold forecast:|xau\/usd forecast)/i.test(rawTitleLower)) {
+        return 0.40;
+      }
+      if (/\b(ahead of|eyes|awaits|edges|steadies|little changed|flat|muted)\b/.test(rawTitleLower)) return 0.70;
+      if (/\b(plunges|surges|soars|crashes|emergency|record high|all-time high|50 bps|half-point|worst week|shock|short squeeze)\b/.test(rawTitleLower)) return 1.35;
       return 1.0;
     }
 
@@ -1464,6 +1502,7 @@
     }
 
     function classifyAndScore(titleText, directDescText, publisher, defaultTopic, pubMs = 0) {
+      const titleLower = titleText.toLowerCase();
       let workingText = `${titleText} ${directDescText}`.toLowerCase().replace(/\btrade\s+wars?\b/g, 'trade_conflict');
       const fullCleanText = workingText;
 
@@ -1473,7 +1512,8 @@
       let reasons = [];
 
       const decay = getIntradayDecayMultiplier(pubMs);
-      const conviction = getConvictionMultiplier(fullCleanText);
+      const conviction = getConvictionMultiplier(titleLower);
+      const isSpeculative = conviction <= 0.45;
       const isTierAPub = TIER_A_PUBLISHERS.test(publisher);
       const pubWeight = isTierAPub ? 1.25 : 1.0;
 
@@ -1482,7 +1522,7 @@
       if (/\b(dot plot|fomc|federal reserve|\bfed\b|rate cut|rate hike|fedwatch|powell|warsh)\b|เฟด|ดอกเบี้ย/.test(fullCleanText) || isFomcSpeaker || /federal reserve/i.test(publisher)) radarHits.add('fed');
       if (/\b(dxy|dollar index|greenback|us dollar)\b|ดอลลาร์/.test(fullCleanText)) radarHits.add('dxy');
       if (/\b(cpi|ppi|pce|nfp|nonfarm|payroll|inflation|unemployment|gdp|pmi|retail sales|jobless claims|bea)\b|เงินเฟ้อ|จ้างงาน|เศรษฐกิจ/.test(fullCleanText)) radarHits.add('econ');
-      if (/\b(gold price|spot gold|xau|bullion|kitco|gold futures)\b|ราคาทอง|ทองคำ/.test(fullCleanText)) radarHits.add('gold_action');
+      if (/\b(gold price|gold prices|spot gold|gold futures|xau|bullion|kitco)\b|ราคาทอง|ทองคำ/.test(fullCleanText)) radarHits.add('gold_action');
       if (/\b(goldman|jpmorgan|ubs|bank of america|blackrock|spdr|gold etf|cot report|institutional)\b|กองทุนทอง/.test(fullCleanText)) radarHits.add('flows');
       if (/\b(pboc|boj|bank of japan|ecb|rba|central banks?|yen|yuan|de-dollarization)\b|ธนาคารกลาง/.test(fullCleanText)) radarHits.add('cbanks');
       if (/\b(silver|xag|precious metals)\b|โลหะเงิน|ราคาเงิน/.test(fullCleanText)) radarHits.add('silver');
@@ -1500,7 +1540,7 @@
         reasons.push(reason);
       };
 
-      // STAGE 0: Context & Resilience Pre-Parser (neutralizes "despite / after drop / inflation hedge" traps)
+      // STAGE 0: Multi-Word Subject Resilience Clauses
       CONTEXT_CLAUSE_RULES.forEach(rule => {
         if (rule.regex.test(workingText)) {
           addSignal(rule.tier, rule.radar, rule.score, rule.reason);
@@ -1537,8 +1577,8 @@
       applyRules(RULES.econBull, 1, 'econ', 2.4, '[T1] ตัวเลขเศรษฐกิจ/เงินเฟ้อชะลอหนุนทอง');
       applyRules(RULES.econBear, 1, 'econ', -2.5, '[T1] ตัวเลขเศรษฐกิจ/เงินเฟ้อร้อนแรงกดดันทอง');
 
-      applyRules(RULES.goldActionBull, 2, 'gold_action', 2.4, '[T2] แรงซื้อ/ราคาทองพุ่งรีบาวด์');
-      applyRules(RULES.goldActionBear, 2, 'gold_action', -2.4, '[T2] แรงเทขาย/ราคาทองย่อตัว');
+      applyRules(RULES.goldActionBull, 2, 'gold_action', 2.5, '[T2] แรงซื้อ/ราคาทองพุ่งรีบาวด์');
+      applyRules(RULES.goldActionBear, 2, 'gold_action', -2.5, '[T2] แรงเทขาย/ราคาทองย่อตัว');
       applyRules(RULES.flowsBull, 2, 'flows', 2.4, '[T2] ETF/สถาบันเพิ่มมุมมองบวก');
       applyRules(RULES.flowsBear, 2, 'flows', -2.4, '[T2] ETF ไหลออก/สถาบันหั่นเป้าหมาย');
       applyRules(RULES.cbanksBull, 2, 'cbanks', 2.0, '[T2] ธนาคารกลางเข้าซื้อ/เยนแข็ง');
@@ -1577,6 +1617,7 @@
 
       const ageTag = decay >= 3.0 ? ' [สด ≤3ชม.]' : decay >= 2.0 ? ' [≤8ชม.]' : '';
       const pubTag = isTierAPub ? ' ★Tier-A' : '';
+      const specTag = isSpeculative ? ' [คาดการณ์]' : '';
 
       if (netScore > 0.3) {
         return {
@@ -1589,7 +1630,8 @@
           tierScores,
           radarScores,
           isTierAPub,
-          reason: (uniqueReasons.length ? uniqueReasons.join(' + ') : 'ปัจจัยมหภาคเอียงหนุนทองคำ') + ageTag + pubTag
+          isSpeculative,
+          reason: (uniqueReasons.length ? uniqueReasons.join(' + ') : 'ปัจจัยมหภาคเอียงหนุนทองคำ') + ageTag + pubTag + specTag
         };
       } else if (netScore < -0.3) {
         return {
@@ -1602,7 +1644,8 @@
           tierScores,
           radarScores,
           isTierAPub,
-          reason: (uniqueReasons.length ? uniqueReasons.join(' + ') : 'ปัจจัยมหภาคเอียงกดดันทองคำ') + ageTag + pubTag
+          isSpeculative,
+          reason: (uniqueReasons.length ? uniqueReasons.join(' + ') : 'ปัจจัยมหภาคเอียงกดดันทองคำ') + ageTag + pubTag + specTag
         };
       } else {
         return {
@@ -1615,7 +1658,8 @@
           tierScores,
           radarScores,
           isTierAPub,
-          reason: 'น้ำหนักสองฝั่งใกล้เคียงกัน รอตัวเลขยืนยัน' + pubTag
+          isSpeculative,
+          reason: 'น้ำหนักสองฝั่งใกล้เคียงกัน รอตัวเลขยืนยัน' + pubTag + specTag
         };
       }
     }
@@ -1642,43 +1686,46 @@
     }
 
     // =========================================================================
-    // 8. LIVE FX MACRO BAROMETER (Pure Live EURUSDT Proxy, No Stale ECB Dilution)
+    // 8. LIVE 70%-BASKET DXY PROXY (Binance EURUSDT [83%] + GBPUSDT [17%])
     // =========================================================================
-    async function fetchLiveFxMacroData() {
-      let bnEur = null;
+    async function fetchBinance24h(symbol) {
       try {
-        const res = await fetchWithTimeout('https://api.binance.com/api/v3/ticker/24hr?symbol=EURUSDT', {}, 4500);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && parseFloat(data.lastPrice) > 0.5) {
-            bnEur = { price: parseFloat(data.lastPrice), pct: parseFloat(data.priceChangePercent) };
-          }
+        const res = await fetchWithTimeout(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`, {}, 4500);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && parseFloat(data.lastPrice) > 0.5) {
+          return { price: parseFloat(data.lastPrice), pct: parseFloat(data.priceChangePercent) };
         }
       } catch (e) {}
+      return null;
+    }
 
-      let ecbEur = 0;
-      let ecbJpy = 0;
-      try {
-        const res = await fetchWithTimeout('https://api.frankfurter.app/latest?from=USD&to=EUR,JPY', {}, 5000);
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.rates?.EUR > 0) ecbEur = 1 / data.rates.EUR;
-          if (data?.rates?.JPY > 50) ecbJpy = data.rates.JPY;
-        }
-      } catch (e) {}
+    async function fetchLiveFxMacroData() {
+      const [bnEur, bnGbp] = await Promise.all([
+        fetchBinance24h('EURUSDT'),
+        fetchBinance24h('GBPUSDT')
+      ]);
 
       if (bnEur) {
         fxState.eur = bnEur.price;
         fxState.eurPct = bnEur.pct;
-      } else if (ecbEur > 0.5) {
-        fxState.eur = ecbEur;
       }
-      if (ecbJpy > 50) fxState.jpy = ecbJpy;
+      if (bnGbp) {
+        fxState.gbp = bnGbp.price;
+        fxState.gbpPct = bnGbp.pct;
+      }
 
-      // DXY correlates ~ -0.95 with EUR/USD; do NOT dilute with static 0% ECB JPY!
-      if (typeof fxState.eurPct === 'number' && !isNaN(fxState.eurPct)) {
-        fxState.dxyProxyPct = -(fxState.eurPct * 0.92);
-        fxState.macroVector = Math.max(-1, Math.min(1, Math.tanh(-fxState.dxyProxyPct / 0.55)));
+      // Compute weighted live DXY proxy (EUR 57.6% + GBP 11.9% => 83/17 normalized ratio)
+      let proxy = null;
+      if (typeof fxState.eurPct === 'number' && typeof fxState.gbpPct === 'number') {
+        proxy = -(fxState.eurPct * 0.83 + fxState.gbpPct * 0.17);
+      } else if (typeof fxState.eurPct === 'number') {
+        proxy = -(fxState.eurPct * 0.92);
+      }
+
+      if (proxy !== null && !isNaN(proxy)) {
+        fxState.dxyProxyPct = proxy;
+        fxState.macroVector = Math.max(-1, Math.min(1, Math.tanh(-proxy / 0.55)));
       }
 
       renderFxStrip();
@@ -1687,17 +1734,24 @@
     function renderFxStrip() {
       const eurEl = document.getElementById('stripEurPrice');
       const eurChgEl = document.getElementById('stripEurChg');
-      const jpyEl = document.getElementById('stripJpyPrice');
+      const gbpEl = document.getElementById('stripGbpPrice');
+      const gbpChgEl = document.getElementById('stripGbpChg');
       const dxyProxyEl = document.getElementById('stripDxyProxy');
 
       if (fxState.eur > 0.5) {
         eurEl.textContent = fxState.eur.toFixed(4);
-        if (typeof fxState.eurPct === 'number' && !isNaN(fxState.eurPct)) {
+        if (typeof fxState.eurPct === 'number') {
           eurChgEl.textContent = `${fxState.eurPct >= 0 ? '+' : ''}${fxState.eurPct.toFixed(2)}%`;
           eurChgEl.className = fxState.eurPct > 0.03 ? 'text-[10px] text-emerald-400' : fxState.eurPct < -0.03 ? 'text-[10px] text-rose-400' : 'text-[10px] text-slate-500';
         }
       }
-      if (fxState.jpy > 50) jpyEl.textContent = fxState.jpy.toFixed(2);
+      if (fxState.gbp > 0.5) {
+        gbpEl.textContent = fxState.gbp.toFixed(4);
+        if (typeof fxState.gbpPct === 'number') {
+          gbpChgEl.textContent = `${fxState.gbpPct >= 0 ? '+' : ''}${fxState.gbpPct.toFixed(2)}%`;
+          gbpChgEl.className = fxState.gbpPct > 0.03 ? 'text-[10px] text-emerald-400' : fxState.gbpPct < -0.03 ? 'text-[10px] text-rose-400' : 'text-[10px] text-slate-500';
+        }
+      }
       if (typeof fxState.dxyProxyPct === 'number' && !isNaN(fxState.dxyProxyPct)) {
         const dp = fxState.dxyProxyPct;
         dxyProxyEl.textContent = `${dp >= 0 ? '+' : ''}${dp.toFixed(2)}%`;
@@ -1706,41 +1760,41 @@
     }
 
     // =========================================================================
-    // 9. SENTIMENT VELOCITY & CANDLE SYNC
+    // 9. PURE NARRATIVE VELOCITY & CANDLE SYNC
     // =========================================================================
-    function recordAndRenderVelocity(bullPct) {
+    function recordAndRenderVelocity(pureNarrativeBullPct) {
       const now = Date.now();
       const bucketId = Math.floor(now / (5 * 60 * 1000));
       const existing = sentimentBuckets.find(b => b.bucket === bucketId);
 
       if (existing) {
-        existing.bullPct = bullPct;
+        existing.bullPct = pureNarrativeBullPct;
         existing.ts = now;
       } else {
-        sentimentBuckets.push({ bucket: bucketId, ts: now, bullPct });
+        sentimentBuckets.push({ bucket: bucketId, ts: now, bullPct: pureNarrativeBullPct });
       }
       sentimentBuckets = sentimentBuckets.slice(-72);
-      safeSessionSet('xau_v6_buckets', sentimentBuckets);
+      safeSessionSet('xau_v7_buckets', sentimentBuckets);
 
       const velEl = document.getElementById('velocityBadge');
       if (!velEl) return;
 
       const baseline = sentimentBuckets.find(b => (now - b.ts) >= 20 * 60 * 1000) || sentimentBuckets[0];
       if (!baseline || sentimentBuckets.length < 2) {
-        velEl.textContent = 'แรงส่งวันนี้: เริ่มเก็บฐาน';
+        velEl.textContent = 'แรงส่งข่าว: เริ่มเก็บฐาน';
         velEl.className = 'text-[10px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-400 border border-bbBorder';
         return;
       }
 
-      const delta = bullPct - baseline.bullPct;
+      const delta = pureNarrativeBullPct - baseline.bullPct;
       if (delta >= 4) {
-        velEl.textContent = `⚡ แรงส่ง: +${delta}% เร่งขึ้น`;
+        velEl.textContent = `⚡ แรงส่งข่าว: +${delta}% เร่งขึ้น`;
         velEl.className = 'text-[10px] font-mono px-2 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold';
       } else if (delta <= -4) {
-        velEl.textContent = `⚡ แรงส่ง: ${delta}% พลิกกดดัน`;
+        velEl.textContent = `⚡ แรงส่งข่าว: ${delta}% พลิกกดดัน`;
         velEl.className = 'text-[10px] font-mono px-2 py-1 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30 font-bold';
       } else {
-        velEl.textContent = `แรงส่ง: ${delta >= 0 ? '+' : ''}${delta}% ทรงตัว`;
+        velEl.textContent = `แรงส่งข่าว: ${delta >= 0 ? '+' : ''}${delta}% ทรงตัว`;
         velEl.className = 'text-[10px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-300 border border-bbBorder';
       }
     }
@@ -1772,7 +1826,7 @@
         timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
       });
       const tfLabel = refreshSeconds === 300 ? 'M5' : refreshSeconds === 900 ? 'M15' : refreshSeconds === 180 ? 'M3' : 'M1';
-      document.getElementById('candleSyncSubtext').textContent = `ซิงก์ปิดแท่ง ${tfLabel} ถัดไป: ${nextCloseThai} น. • V6 Anti-Echo Quant Engine`;
+      document.getElementById('candleSyncSubtext').textContent = `ซิงก์ปิดแท่ง ${tfLabel} ถัดไป: ${nextCloseThai} น. • V7 Closed Quant Engine`;
 
       if (lastTriggeredCandleSlot !== null && currentSlot > lastTriggeredCandleSlot) {
         lastTriggeredCandleSlot = currentSlot;
@@ -1944,11 +1998,40 @@
       return [];
     }
 
+    // STAGE C: Semantic Story Clustering (dampens multi-publisher echo stories to 0.25x weight)
+    function applyStoryClustering(articles) {
+      const clusters = [];
+      articles.forEach(art => {
+        const tokens = extractContentTokens(art.titleEn);
+        let matchedCluster = null;
+        for (const cl of clusters) {
+          if (jaccardSimilarity(tokens, cl.tokens) >= 0.55) {
+            matchedCluster = cl;
+            break;
+          }
+        }
+        if (matchedCluster) {
+          art.clusterWeight = 0.25; // Echo story from another outlet -> 25% confirmation weight only
+          art.isEchoStory = true;
+          matchedCluster.count++;
+        } else {
+          art.clusterWeight = 1.0;
+          art.isEchoStory = false;
+          clusters.push({ tokens, count: 1 });
+        }
+      });
+      return clusters.length;
+    }
+
     async function fetchAllFeeds(isCycleRefresh = false) {
       if (isFetchingFeeds) return;
       isFetchingFeeds = true;
 
-      enforceDailyReset(false);
+      if (enforceDailyReset(false)) {
+        setLiveTapeBias('auto');
+        updateRadarFilterUI();
+        renderEconReleases();
+      }
 
       const icon = document.getElementById('refreshIcon');
       const healthBadge = document.getElementById('wireHealthBadge');
@@ -2008,7 +2091,8 @@
         if (w < waves.length - 1) await new Promise(r => setTimeout(r, 280));
       }
 
-      collected.sort((a, b) => b.pubMs - a.pubMs);
+      // Sort Tier-A + freshest first before deduplication & story clustering
+      collected.sort((a, b) => (b.pubMs - a.pubMs) || ((b.analysis.isTierAPub ? 1 : 0) - (a.analysis.isTierAPub ? 1 : 0)));
       const seen = new Set();
       collected = collected.filter(item => {
         if (seen.has(item.uniqueKey)) return false;
@@ -2016,9 +2100,11 @@
         return true;
       });
 
+      const uniqueStoryCount = applyStoryClustering(collected);
+
       const newlyArrived = collected.filter(item => item.isNew);
       collected.forEach(item => knownArticleKeys.add(item.uniqueKey));
-      safeSessionSet('xau_v6_known', [...knownArticleKeys].slice(-300));
+      safeSessionSet('xau_v7_known', [...knownArticleKeys].slice(-300));
 
       allArticles = collected;
       document.getElementById('newCountBadge').textContent = newlyArrived.length;
@@ -2038,7 +2124,7 @@
         timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
       });
       document.getElementById('lastUpdateText').textContent = `อัปเดต ${nowThai} น.`;
-      document.getElementById('newAlertStatusText').textContent = `ดึงสำเร็จ ${successFeedCount}/${RSS_FEEDS.length} ฟีด • ข่าวสดวันนี้ ${allArticles.length} ข่าว`;
+      document.getElementById('newAlertStatusText').textContent = `ดึงสำเร็จ ${successFeedCount}/${RSS_FEEDS.length} ฟีด • ${uniqueStoryCount} เหตุการณ์หลัก (${allArticles.length} ข่าว)`;
 
       if (isCycleRefresh && newlyArrived.length > 0) {
         highlightSummaryCard();
@@ -2123,9 +2209,9 @@
     }
 
     // =========================================================================
-    // 10. INSTITUTIONAL EXECUTION VERDICT (FLOW OVERRIDE + TAPE GUARDRAIL)
+    // 10. DECOUPLED EXECUTION VERDICT (PURE NARRATIVE vs LIVE TAPE GUARDRAIL)
     // =========================================================================
-    function updateDailyTacticalVerdict(hasData, bullPct, bearPct, n1, n2, n3, confidencePct) {
+    function updateDailyTacticalVerdict(hasData, bullPct, bearPct, pureNarrativeBullPct, n1, n2, n3, confidencePct) {
       const banner = document.getElementById('dailyPlaybookBanner');
       const headline = document.getElementById('dailyActionHeadline');
       const plan = document.getElementById('dailyExecutionPlan');
@@ -2139,11 +2225,11 @@
         return;
       }
 
-      // Resolve effective live chart tape (Manual button takes priority; falls back to Pivot Live Price structure)
       const effectiveTape = liveTapeBias !== 'auto'
         ? liveTapeBias
         : (latestPivotLevels?.liveStructure || 'auto');
 
+      const pureNarrativeBearPct = 100 - pureNarrativeBullPct;
       const isFlowSafeHavenOverride = (n1 < -0.18 && n2 > 0.18 && n3 > 0.20);
       const isLiquidityCrunchOverride = (n1 > 0.18 && n2 < -0.22 && n3 < -0.15);
       const isStrongDivergence = (n1 < -0.22 && n3 > 0.22) || (n1 > 0.22 && n3 < -0.22);
@@ -2154,13 +2240,13 @@
       const sellZoneStr = piv ? `แนวต้าน R1 ($${piv.r1.toFixed(1)}) – R2 ($${piv.r2.toFixed(1)})` : 'แนวต้านสำคัญบนกราฟ M15/H1';
       const ppStr = piv ? `จุดหมุน Pivot กลาง ($${piv.pp.toFixed(1)})` : 'เส้นค่าเฉลี่ย/Pivot กลาง';
 
-      // GUARDRAIL 1: Live Chart is RALLYING while Macro/News leans Bearish -> SHORT SQUEEZE / SAFE-HAVEN OVERRIDE (NEVER SHORT!)
-      if ((effectiveTape === 'bull' && bearPct >= 52) || (isFlowSafeHavenOverride && bearPct >= 52)) {
+      // GUARDRAIL 1 (FIXED): Checks PURE narrativeBearPct against live bullish tape (no longer masked by tapeAdjustment!)
+      if ((effectiveTape === 'bull' && pureNarrativeBearPct >= 52) || (isFlowSafeHavenOverride && pureNarrativeBearPct >= 52)) {
         banner.className = 'bg-bbPanel border-2 border-emerald-400/70 rounded-xl p-4 sm:p-5 shadow-xl transition-all duration-300';
-        structTag.textContent = '🛡️ SHORT SQUEEZE / FLOW OVERRIDE (ตลาดไล่ซื้อสวนข่าวเฟด)';
+        structTag.textContent = '🛡️ SHORT SQUEEZE / FLOW OVERRIDE (กราฟจริงพุ่งสวนข่าวลบ)';
         structTag.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold';
 
-        headline.textContent = '⚠️ ห้ามสวน SELL! — ตลาดกำลังขึ้นด้วยแรง Flow & Safe-Haven สวนข่าว Tier 1';
+        headline.textContent = '⚠️ ห้ามสวน SELL! — กราฟจริงกำลังพุ่งขึ้นสวนข่าวลบ (Short Squeeze / Safe-Haven Flow)';
         headline.className = 'text-xl sm:text-2xl font-bold text-emerald-300 tracking-tight';
 
         sideBadge.textContent = 'รอย่อ BUY / ห้าม SELL';
@@ -2170,17 +2256,17 @@
         volBadge.textContent = 'HIGH (ระวัง Squeeze)';
         volBadge.className = 'text-sm font-bold text-amber-400';
 
-        plan.textContent = `กฎเหล็กสถาบัน: แม้ข่าว Tier 1 (${Math.round(n1 * 100)}) จะกดดัน แต่โฟลว์/ราคาจริง (Tier 2: ${Math.round(n2 * 100)}) และภูมิรัฐศาสตร์ (Tier 3: ${Math.round(n3 * 100)}) กำลังดันทองขึ้น ห้ามดัก Sell สวนแท่งเขียวเด็ดขาด แนะนำ "รอย่อ BUY สั้นๆ" ที่ ${buyZoneStr} หรือรอจนกราฟหลุด ${ppStr} ชัดเจนก่อนค่อยพิจารณาฝั่ง Sell`;
+        plan.textContent = `กฎเหล็กสถาบัน: แม้คะแนนข่าวล้วนจะกดลง (${pureNarrativeBearPct}%) แต่หน้ากราฟจริง/โฟลว์สถาบันกำลังไล่ซื้อสวนข่าว (Tier 2: ${Math.round(n2 * 100)}, Tier 3: ${Math.round(n3 * 100)}) ห้ามดัก Sell สวนแท่งเขียวเด็ดขาด แนะนำ "รอย่อ BUY สั้นๆ" ที่ ${buyZoneStr} หรือรอจนราคาหลุด ${ppStr} ชัดเจนก่อนค่อยพิจารณาฝั่ง Sell`;
         return;
       }
 
-      // GUARDRAIL 2: Live Chart is DROPPING while Macro/News leans Bullish -> LIQUIDITY SELL-OFF / SELL THE FACT (DO NOT CATCH KNIFE!)
-      if ((effectiveTape === 'bear' && bullPct >= 52) || (isLiquidityCrunchOverride && bullPct >= 52)) {
+      // GUARDRAIL 2 (FIXED): Checks PURE narrativeBullPct against live bearish tape
+      if ((effectiveTape === 'bear' && pureNarrativeBullPct >= 52) || (isLiquidityCrunchOverride && pureNarrativeBullPct >= 52)) {
         banner.className = 'bg-bbPanel border-2 border-rose-400/70 rounded-xl p-4 sm:p-5 shadow-xl transition-all duration-300';
-        structTag.textContent = '⚠️ LIQUIDITY SELL-OFF / SELL THE FACT (ตลาดเทขายสวนข่าวดี)';
+        structTag.textContent = '⚠️ LIQUIDITY SELL-OFF / SELL THE FACT (กราฟจริงร่วงสวนข่าวดี)';
         structTag.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold';
 
-        headline.textContent = '⚠️ ห้ามรับมีด BUY! — ราคาจริงกำลังเทขายสวนข่าวบวก (Sell the Fact / ถือเงินสด)';
+        headline.textContent = '⚠️ ห้ามรับมีด BUY! — กราฟจริงกำลังเทขายสวนข่าวบวก (Sell the Fact / ถือเงินสด)';
         headline.className = 'text-xl sm:text-2xl font-bold text-rose-300 tracking-tight';
 
         sideBadge.textContent = 'รอเด้ง SELL / ห้ามรับมีด';
@@ -2190,11 +2276,10 @@
         volBadge.textContent = 'HIGH (แรงเทขาย)';
         volBadge.className = 'text-sm font-bold text-rose-400';
 
-        plan.textContent = `กฎเหล็กสถาบัน: แม้ข่าวฝั่งขึ้นนำ (${bullPct}%) แต่กราฟ/โฟลว์จริงกำลังเทขายทำกำไร ห้ามช้อน Buy สวนแท่งแดง แนะนำรอราคาเด้งทดสอบ ${sellZoneStr} เพื่อ Sell ตามโมเมนตัม หรือรอให้ราคาสร้างฐานยืนเหนือ ${ppStr} ให้ได้ก่อน`;
+        plan.textContent = `กฎเหล็กสถาบัน: แม้คะแนนข่าวล้วนฝั่งขึ้นนำ (${pureNarrativeBullPct}%) แต่ราคาจริงกำลังเทขายทำกำไร ห้ามช้อน Buy สวนแท่งแดง แนะนำรอราคาเด้งทดสอบ ${sellZoneStr} เพื่อ Sell ตามโมเมนตัม หรือรอให้ราคาสร้างฐานยืนเหนือ ${ppStr} ให้ได้ก่อน`;
         return;
       }
 
-      // Volatility risk evaluation
       if (isStrongDivergence) {
         volBadge.textContent = 'HIGH (ผันผวนสองทาง)';
         volBadge.className = 'text-sm font-bold text-amber-400';
@@ -2242,7 +2327,7 @@
         stateBadge.textContent = 'UPTREND (ขาขึ้น)';
         stateBadge.className = 'text-sm font-bold text-emerald-300';
 
-        plan.textContent = `แผนการเทรดวันนี้: แรงหนุนรวมฝั่งขึ้นนำที่ ${bullPct}% ต่อ ${bearPct}% แนะนำรอย่อตัวเข้า BUY บริเวณ ${buyZoneStr} หรือยืนเหนือ ${ppStr} เพื่อลุ้นทดสอบ ${sellZoneStr} (เงื่อนไขเปลี่ยนหน้า: หาก DXY และ USD/JPY ดีดทะลุไฮเดิมแรง ให้ชะลอฝั่ง Buy ทันที)`;
+        plan.textContent = `แผนการเทรดวันนี้: แรงหนุนรวมฝั่งขึ้นนำที่ ${bullPct}% ต่อ ${bearPct}% แนะนำรอย่อตัวเข้า BUY บริเวณ ${buyZoneStr} หรือยืนเหนือ ${ppStr} เพื่อลุ้นทดสอบ ${sellZoneStr} (จุดเปลี่ยนหน้า: หากราคาหลุด ${buyZoneStr} พร้อม DXY ดีดแรง ให้ชะลอฝั่ง Buy ทันที)`;
         return;
       }
 
@@ -2261,11 +2346,11 @@
       stateBadge.textContent = 'DOWNTREND (ขาลง)';
       stateBadge.className = 'text-sm font-bold text-rose-300';
 
-      plan.textContent = `แผนการเทรดวันนี้: แรงกดดันฝั่งลงนำที่ ${bearPct}% ต่อ ${bullPct}% แนะนำรอราคาดีดตัวขึ้นทดสอบแนวต้านแล้วเข้า SELL บริเวณ ${sellZoneStr} หรือใต้ ${ppStr} เพื่อลุ้นลงทดสอบ ${buyZoneStr} (เงื่อนไขเปลี่ยนหน้า: หากราคาดีดยืนเหนือแนวต้านพร้อม XAGUSD พุ่งแรง ให้กดปุ่ม "🟢 กราฟพุ่งขึ้น" เพื่อปรับแผนทันที)`;
+      plan.textContent = `แผนการเทรดวันนี้: แรงกดดันฝั่งลงนำที่ ${bearPct}% ต่อ ${bullPct}% แนะนำรอราคาดีดตัวขึ้นทดสอบแนวต้านแล้วเข้า SELL บริเวณ ${sellZoneStr} หรือใต้ ${ppStr} เพื่อลุ้นลงทดสอบ ${buyZoneStr} (จุดเปลี่ยนหน้า: หากราคาดีดยืนเหนือ ${sellZoneStr} ให้กดปุ่ม "🟢 กราฟพุ่งขึ้น" เพื่อปรับแผนทันที)`;
     }
 
     // =========================================================================
-    // 11. PER-RADAR NORMALIZED QUANT ENGINE (ELIMINATES ECHO-CHAMBER BIAS!)
+    // 11. PER-RADAR NORMALIZED QUANT ENGINE (ANTI-ECHO + CLUSTER WEIGHTED)
     // =========================================================================
     function updateSignalDashboard() {
       const activeManualEcons = manualEconReleases.filter(ev => getEconAgeFactor(ev.ts) > 0);
@@ -2288,7 +2373,6 @@
 
       let freshCount = 0;
 
-      // 1. Inject Hard Economic Releases (high conviction weight into exact radar)
       activeManualEcons.forEach(ev => {
         const evalRes = evaluateEconRelease(ev);
         const targetRadar = ev.category === 'fed' ? radars.fed : radars.econ;
@@ -2299,33 +2383,32 @@
         if (evalRes.ageFactor >= 1) freshCount += 2;
       });
 
-      // 2. Accumulate Per-Radar Raw Scores
       allArticles.forEach(art => {
         if (art.pubMs && (Date.now() - art.pubMs) <= 12 * 3600 * 1000) freshCount++;
+        const cw = art.clusterWeight || 1.0;
 
         art.analysis.topics.forEach(t => {
           if (radars[t]) radars[t].count++;
         });
         Object.entries(art.analysis.radarScores || {}).forEach(([rk, val]) => {
           if (radars[rk] && val !== 0) {
-            radars[rk].net += val;
-            radars[rk].abs += Math.abs(val);
+            const weightedVal = val * cw;
+            radars[rk].net += weightedVal;
+            radars[rk].abs += Math.abs(weightedVal);
           }
         });
       });
 
-      // 3. ANTI-ECHO PER-RADAR NORMALIZATION: Each radar saturates smoothly into [-1, +1] BEFORE Tier aggregation!
       const list = Object.values(radars);
       list.forEach(r => {
         if (r.abs > 0) {
-          const scale = Math.max(5.0, r.abs * 0.55);
+          const scale = Math.max(4.5, r.abs * 0.55);
           r.norm = Math.tanh(r.net / scale);
         } else {
           r.norm = 0;
         }
       });
 
-      // 4. Aggregate Normalized Radars into Tier 1 / Tier 2 / Tier 3
       const computeTierNorm = (tierNum) => {
         const activeInTier = list.filter(r => r.tier === tierNum && r.abs > 0);
         if (activeInTier.length === 0) return { val: 0, active: false };
@@ -2343,7 +2426,6 @@
       const t3 = computeTierNorm(3);
       const n1 = t1.val, n2 = t2.val, n3 = t3.val;
 
-      // Dynamic Regime Weighting: If Tier 2 (Flows/Action) + Tier 3 (Geopolitics) align against Tier 1, boost Tier 2 weight so macro echo doesn't blind the terminal!
       const isFlowOverride = (n1 < -0.18 && n2 > 0.18 && n3 > 0.20) || (n1 > 0.18 && n2 < -0.18 && n3 < -0.20);
       const baseW1 = isFlowOverride ? 0.35 : 0.45;
       const baseW2 = isFlowOverride ? 0.40 : 0.30;
@@ -2354,18 +2436,21 @@
       const w3 = t3.active ? baseW3 : 0;
       const activeWeightSum = w1 + w2 + w3;
 
+      // 1. PURE NARRATIVE SCORE (used cleanly for Velocity & Guardrails!)
       const narrativeComposite = activeWeightSum > 0 ? ((w1 * n1 + w2 * n2 + w3 * n3) / activeWeightSum) : 0;
-      const fxVec = fxState.macroVector || 0;
+      const sampleFactor = Math.min(1, (allArticles.length + activeManualEcons.length * 3) / 14);
+      const pureNarrativeBullPct = hasData
+        ? Math.max(5, Math.min(95, Math.round(50 + (narrativeComposite * (0.48 + 0.52 * sampleFactor)) * 45)))
+        : 50;
 
-      // Factor User Live Tape Confirmation if explicitly selected (or from Pivot Live Price)
+      // 2. FUSED SCORE (Narrative + Live 70%-Basket FX + Live Tape)
+      const fxVec = fxState.macroVector || 0;
       const effectiveTape = liveTapeBias !== 'auto'
         ? liveTapeBias
         : (latestPivotLevels?.liveStructure || 'auto');
-      const tapeAdjustment = effectiveTape === 'bull' ? 0.16 : effectiveTape === 'bear' ? -0.16 : 0;
+      const tapeAdjustment = effectiveTape === 'bull' ? 0.15 : effectiveTape === 'bear' ? -0.15 : 0;
 
       const composite = Math.max(-1, Math.min(1, narrativeComposite + fxVec * 0.10 + tapeAdjustment));
-
-      const sampleFactor = Math.min(1, (allArticles.length + activeManualEcons.length * 3) / 14);
       const dampenedComposite = composite * (0.48 + 0.52 * sampleFactor);
 
       const bullPct = hasData ? Math.max(5, Math.min(95, Math.round(50 + dampenedComposite * 45))) : 50;
@@ -2374,27 +2459,32 @@
       latestBearPct = bearPct;
 
       const readyRadars = list.filter(p => p.count > 0).length;
-
       const coveragePts = (readyRadars / 12) * 42;
       const freshnessPts = Math.min(28, freshCount * 1.4);
       let alignmentPts = 0;
       if (Math.abs(n1) >= 0.15 && Math.abs(n2) >= 0.15) alignmentPts += (n1 * n2 > 0) ? 18 : -8;
       if (Math.abs(n1) >= 0.15 && Math.abs(n3) >= 0.15) alignmentPts += (n1 * n3 > 0) ? 10 : -5;
-      if (effectiveTape === 'bull' && narrativeComposite < -0.18) alignmentPts -= 10;
-      if (effectiveTape === 'bear' && narrativeComposite > 0.18) alignmentPts -= 10;
+      if (effectiveTape === 'bull' && pureNarrativeBullPct <= 48) alignmentPts -= 10;
+      if (effectiveTape === 'bear' && pureNarrativeBullPct >= 52) alignmentPts -= 10;
 
       const confidencePct = hasData ? Math.max(15, Math.min(98, Math.round(coveragePts + freshnessPts + alignmentPts))) : 0;
 
-      updateDailyTacticalVerdict(hasData, bullPct, bearPct, n1, n2, n3, confidencePct);
+      updateDailyTacticalVerdict(hasData, bullPct, bearPct, pureNarrativeBullPct, n1, n2, n3, confidencePct);
 
       document.getElementById('confidenceBadge').textContent = `ความเชื่อมั่น: ${confidencePct}%`;
-      document.getElementById('analyzedCountBadge').textContent = `สแกน ${allArticles.length} ข่าววันนี้ + ${activeManualEcons.length} ตัวเลข`;
+      document.getElementById('analyzedCountBadge').textContent = `สแกน ${allArticles.length} ข่าว + ${activeManualEcons.length} ตัวเลข`;
       document.getElementById('bullPercentText').textContent = `${bullPct}%`;
       document.getElementById('bearPercentText').textContent = `${bearPct}%`;
       document.getElementById('bullBar').style.width = `${bullPct}%`;
       document.getElementById('bearBar').style.width = `${bearPct}%`;
 
-      if (hasData) recordAndRenderVelocity(bullPct);
+      const pureTagEl = document.getElementById('narrativePureTag');
+      if (pureTagEl) {
+        pureTagEl.textContent = `📰 ข่าว+ตัวเลขล้วน: ขึ้น ${pureNarrativeBullPct}% vs ลง ${100 - pureNarrativeBullPct}%`;
+      }
+
+      // Record PURE narrative sentiment into Velocity (immune to manual tape clicks!)
+      if (hasData) recordAndRenderVelocity(pureNarrativeBullPct);
 
       setTierBox('tier1ScoreText', n1, t1.active);
       setTierBox('tier2ScoreText', n2, t2.active);
@@ -2403,13 +2493,13 @@
       const tapeEl = document.getElementById('tapeConfirmationTag');
       if (tapeEl) {
         if (fxVec >= 0.18) {
-          tapeEl.textContent = `✅ FX MACRO BULL: EUR แข็ง/DXY Proxy อ่อนหนุนทอง (+${Math.round(fxVec * 100)})`;
+          tapeEl.textContent = `✅ FX MACRO BULL: EUR/GBP แข็ง • DXY Proxy อ่อนหนุนทอง (+${Math.round(fxVec * 100)})`;
           tapeEl.className = 'text-[10px] text-emerald-400';
         } else if (fxVec <= -0.18) {
-          tapeEl.textContent = `🔻 FX MACRO BEAR: EUR อ่อน/DXY Proxy แข็งกดดันทอง (${Math.round(fxVec * 100)})`;
+          tapeEl.textContent = `🔻 FX MACRO BEAR: EUR/GBP อ่อน • DXY Proxy แข็งกดดันทอง (${Math.round(fxVec * 100)})`;
           tapeEl.className = 'text-[10px] text-rose-400';
         } else {
-          tapeEl.textContent = '📡 FX MACRO NEUTRAL: ค่าเงิน EUR/USD สดวิ่งในกรอบ';
+          tapeEl.textContent = '📡 FX MACRO NEUTRAL: ตะกร้าค่าเงิน EUR/GBP สดวิ่งในกรอบ';
           tapeEl.className = 'text-[10px] text-slate-400';
         }
       }
@@ -2492,8 +2582,8 @@
     function renderTopCatalysts() {
       const box = document.getElementById('topCatalystsBox');
       if (!box) return;
-      const topBull = [...allArticles].filter(a => a.analysis.score > 0.5).sort((a, b) => b.analysis.score - a.analysis.score).slice(0, 2);
-      const topBear = [...allArticles].filter(a => a.analysis.score < -0.5).sort((a, b) => a.analysis.score - b.analysis.score).slice(0, 2);
+      const topBull = [...allArticles].filter(a => a.analysis.score > 0.5 && !a.isEchoStory).sort((a, b) => b.analysis.score - a.analysis.score).slice(0, 2);
+      const topBear = [...allArticles].filter(a => a.analysis.score < -0.5 && !a.isEchoStory).sort((a, b) => a.analysis.score - b.analysis.score).slice(0, 2);
 
       if (topBull.length === 0 && topBear.length === 0) {
         box.innerHTML = `<div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">🔥 ตัวเร่งเกมที่มีน้ำหนักสูงสุดวันนี้</div><div class="text-slate-500">ยังไม่มีพาดหัวที่มีสัญญาณทิศทางชัดเจน</div>`;
@@ -2640,6 +2730,7 @@
               <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
                 <div class="flex items-center gap-1">
                   ${art.isNew ? '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500 text-black font-bold">NEW</span>' : ''}
+                  ${art.isEchoStory ? '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400" title="ข่าวประเด็นซ้ำ ลดน้ำหนักเหลือ 25%">ECHO</span>' : ''}
                   <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-400">${escapeHtml(art.analysis.topicLabel)}</span>
                 </div>
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded border ${art.analysis.badgeClass}">
@@ -2721,8 +2812,8 @@
 
       contentEl.innerHTML = `
         <div class="p-3.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-bbGoldLight space-y-1.5">
-          <div><b>หมวดเรดาร์หลัก:</b> ${escapeHtml(art.analysis.topicLabel)}</div>
-          <div><b>เหตุผลเชิงวิเคราะห์ (Anti-Echo Per-Radar Engine):</b> ${escapeHtml(art.analysis.reason)}</div>
+          <div><b>หมวดเรดาร์หลัก:</b> ${escapeHtml(art.analysis.topicLabel)} ${art.isEchoStory ? '<span class="text-slate-400">(ข่าวประเด็นซ้ำ • น้ำหนัก 25%)</span>' : ''}</div>
+          <div><b>เหตุผลเชิงวิเคราะห์ (4-Stage Quant Engine):</b> ${escapeHtml(art.analysis.reason)}</div>
           <div class="font-mono text-[11px] text-slate-300 pt-1 border-t border-amber-500/20">
             คะแนนแยกชั้น: Tier 1 = ${ts[1].toFixed(2)} | Tier 2 = ${ts[2].toFixed(2)} | Tier 3 = ${ts[3].toFixed(2)}
           </div>
@@ -2759,14 +2850,14 @@
       }
     });
 
-    // Boot Private Daily Terminal V6
+    // Boot Private Daily Terminal V7
     updateEconUnitHint();
     renderEconReleases();
     updateGoldSessionClock();
     fetchAllFeeds(false);
     startCountdownTimer();
 
-    // Background FX Macro Refresh every 30s (paused automatically when tab hidden)
+    // Background 70%-DXY FX Refresh every 30s (paused automatically when tab hidden)
     setInterval(async () => {
       if (document.hidden) return;
       if (getThaiDateKey() !== currentTradingDay) {
